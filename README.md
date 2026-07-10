@@ -47,3 +47,18 @@ const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/你的表格ID/e
 10. 设置每天自动运行。
 
 更多细节见：`docs/google-ads-automation.md`。
+
+
+## 查看全部时间数据
+
+脚本默认已设置为全部时间：
+
+```js
+const DATE_RANGE = 'ALL_TIME';
+```
+
+如果只想看最近 30 天，可以改成：
+
+```js
+const DATE_RANGE = 'LAST_30_DAYS';
+```

@@ -38,15 +38,16 @@
 
 ## 当前导出的数据范围
 
-默认时间范围是 `LAST_30_DAYS`，每个报表最多导出 5000 行。可以在脚本顶部修改：
+默认时间范围已改为 `ALL_TIME`，用于查看全部历史数据；每个报表最多导出 5000 行。可以在脚本顶部修改：
 
 ```js
-const DATE_RANGE = 'LAST_30_DAYS';
+const DATE_RANGE = 'ALL_TIME';
 const ROW_LIMIT = 5000;
 ```
 
 常用时间范围：
 
+- `ALL_TIME`（全部时间，脚本会去掉日期过滤）
 - `YESTERDAY`
 - `LAST_7_DAYS`
 - `LAST_14_DAYS`

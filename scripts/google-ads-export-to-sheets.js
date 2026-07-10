@@ -13,7 +13,8 @@
  */
 
 const SPREADSHEET_URL = 'PASTE_GOOGLE_SHEET_URL_HERE';
-const DATE_RANGE = 'LAST_30_DAYS';
+// Use 'ALL_TIME' for lifetime data, or ranges like 'LAST_30_DAYS' / 'LAST_MONTH'.
+const DATE_RANGE = 'ALL_TIME';
 const ROW_LIMIT = 5000;
 
 function main() {
@@ -39,8 +40,8 @@ function main() {
       metrics.conversions_value,
       metrics.all_conversions
     FROM campaign
-    WHERE segments.date DURING ${DATE_RANGE}
-      AND campaign.status != 'REMOVED'
+    WHERE campaign.status != 'REMOVED'
+      ${dateCondition_()}
     ORDER BY metrics.cost_micros DESC
     LIMIT ${ROW_LIMIT}
   `);
@@ -60,8 +61,8 @@ function main() {
       metrics.conversions_value,
       metrics.all_conversions
     FROM ad_group
-    WHERE segments.date DURING ${DATE_RANGE}
-      AND ad_group.status != 'REMOVED'
+    WHERE ad_group.status != 'REMOVED'
+      ${dateCondition_()}
     ORDER BY metrics.cost_micros DESC
     LIMIT ${ROW_LIMIT}
   `);
@@ -83,8 +84,8 @@ function main() {
       metrics.conversions_value,
       metrics.all_conversions
     FROM keyword_view
-    WHERE segments.date DURING ${DATE_RANGE}
-      AND ad_group_criterion.status != 'REMOVED'
+    WHERE ad_group_criterion.status != 'REMOVED'
+      ${dateCondition_()}
     ORDER BY metrics.cost_micros DESC
     LIMIT ${ROW_LIMIT}
   `);
@@ -104,8 +105,8 @@ function main() {
       metrics.conversions_value,
       metrics.all_conversions
     FROM search_term_view
-    WHERE segments.date DURING ${DATE_RANGE}
-      AND metrics.impressions > 0
+    WHERE metrics.impressions > 0
+      ${dateCondition_()}
     ORDER BY metrics.cost_micros DESC
     LIMIT ${ROW_LIMIT}
   `);
@@ -124,8 +125,8 @@ function main() {
       metrics.conversions_value,
       metrics.all_conversions
     FROM campaign
-    WHERE segments.date DURING ${DATE_RANGE}
-      AND campaign.status != 'REMOVED'
+    WHERE campaign.status != 'REMOVED'
+      ${dateCondition_()}
     ORDER BY metrics.cost_micros DESC
     LIMIT ${ROW_LIMIT}
   `);
@@ -144,11 +145,16 @@ function main() {
       metrics.conversions_value,
       metrics.all_conversions
     FROM geographic_view
-    WHERE segments.date DURING ${DATE_RANGE}
-      AND metrics.impressions > 0
+    WHERE metrics.impressions > 0
+      ${dateCondition_()}
     ORDER BY metrics.cost_micros DESC
     LIMIT ${ROW_LIMIT}
   `);
+}
+
+
+function dateCondition_() {
+  return DATE_RANGE === 'ALL_TIME' ? '' : `AND segments.date DURING ${DATE_RANGE}`;
 }
 
 function exportReport_(spreadsheet, sheetName, query) {
